@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Форма обратной связи</title>
+
+
+  <!--<title>Форма обратной связи</title>
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
@@ -73,10 +75,10 @@
     }
   </style>
 </head>
-<body>
+<body> -->
 
   <!-- action="#" и method="get" предотвращают отправку данных на внешние серверы -->
-  <form class="contact-form" action="#" method="get">
+  <!--<form class="contact-form" action="#" method="get">
     <h2>Оставить заявку</h2>
 
     <div class="form-group">
@@ -157,6 +159,79 @@
 
     <button type="submit">Отправить форму</button>
   </form>
+
+</body> -->
+
+<!-- ЗАДАНИЕ 6-->
+
+<title> Расписание занятий на неделю </title>
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: sans-serif;
+    }
+    caption {
+      font-size: 1.2em;
+      font-weight: bold;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    thead th {
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+
+  <table>
+    <caption>Расписание учебных занятий на неделю (осенний семестр)</caption>
+    <thead>
+      <tr>
+        <th scope="col">День недели</th>
+        <th scope="col">Время</th>
+        <th scope="col">Предмет</th>
+        <th scope="col">Аудитория / Формат</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Понедельник</th>
+        <td>09:00 – 10:30</td>
+        <td>Веб-разработка и HTML</td>
+        <td>Ауд. 304</td>
+      </tr>
+      <tr>
+        <th scope="row">Вторник</th>
+        <td>11:00 – 12:30</td>
+        <td>Основы доступности (a11y)</td>
+        <td>Онлайн</td>
+      </tr>
+      <tr>
+        <th scope="row">Среда</th>
+        <td>14:00 – 15:30</td>
+        <td>CSS-сетки и адаптивность</td>
+        <td>Ауд. 210</td>
+      </tr>
+      <tr>
+        <th scope="row">Четверг</th>
+        <td>10:00 – 11:30</td>
+        <td>Практика семантической вёрстки</td>
+        <td>Ауд. 304</td>
+      </tr>
+      <tr>
+        <th scope="row">Пятница</th>
+        <td>12:00 – 13:30</td>
+        <td>Тестирование интерфейсов</td>
+        <td>Онлайн</td>
+      </tr>
+    </tbody>
+  </table>
 
 </body>
 </html>

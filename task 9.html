@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Одномерная раскладка на Flexbox</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: sans-serif;
+      line-height: 1.5;
+      color: #222;
+      padding: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* 1. Шапка сайта (Flexbox) */
+    .header {
+      display: flex;
+      flex-wrap: wrap; /* Разрешаем перенос при узком экране */
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px 24px; /* Интервалы между строками и колонками */
+      padding: 16px 20px;
+      background-color: #f4f6f8;
+      border-radius: 8px;
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: #111;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #333;
+    }
+
+    .nav a:hover {
+      text-decoration: underline;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      background-color: #005fcc;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    /* 2. Ряд из трёх карточек (Flexbox с переносом) */
+    .cards {
+      display: flex;
+      flex-wrap: wrap; /* Карточки переносятся на новую строку, если не хватает места */
+      gap: 24px; /* Единый интервал без костылей с margin */
+    }
+
+    .card {
+      /* Базовая ширина 260px: пока есть место — стоят в 3 колонки, при сужении — переносятся */
+      flex: 1 1 260px; 
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between; /* Прижимает низ карточки независимо от длины текста */
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background-color: #fff;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      margin-bottom: 16px;
+    }
+
+    .card-footer {
+      font-size: 0.9rem;
+      color: #555;
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+    <a href="#" class="logo">МойБренд</a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#">О проекте</a>
+      <a href="#">Услуги</a>
+      <a href="#">Тарифы</a>
+      <a href="#">Контакты</a>
+    </nav>
+    <button type="button" class="btn">Войти</button>
+  </header>
+
+  <!-- Ряд из трёх карточек -->
+  <main>
+    <section class="cards" aria-label="Преимущества">
+      <article class="card">
+        <div>
+          <h2>Короткий текст</h2>
+          <p>Всего одна строка для проверки.</p>
+        </div>
+        <div class="card-footer">Статус: Активно</div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>Средний объём текста</h2>
+          <p>Здесь находится несколько предложений, которые занимают две или три строки в зависимости от ширины окна браузера.</p>
+        </div>
+        <div class="card-footer">Статус: Активно</div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>Длинный текст в карточке для стресс-теста</h2>
+          <p>Этот блок содержит значительно больше текста, чем соседние. Благодаря свойствам Flexbox все три карточки в одном ряду сохраняют одинаковую высоту, нижняя плашка остаётся выровненной по нижнему краю, а текст не выпадает за пределы рамки без использования ручных пробелов или пустых тегов.</p>
+        </div>
+        <div class="card-footer">Статус: Активно</div>
+      </article>
+    </section>
+  </main>
+
+</body>
+</html>
+
+

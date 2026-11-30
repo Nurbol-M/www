@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <!-- Обязательный мета-тег для корректного масштабирования на 360px -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile-First адаптивный каталог</title>
+  <style>
+    /* 1. Базовый сброс и защита от горизонтального скролла */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: sans-serif;
+      font-size: 16px; /* Читаемый базовый размер шрифта на мобильных */
+      line-height: 1.5;
+      color: #1f2937;
+      background-color: #f3f4f6;
+      overflow-x: hidden; /* Страховка от случайного горизонтального скролла */
+    }
+
+    /* Ограничиваем все изображения по ширине родителя */
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* 2. Мобильная шапка и навигация (базовые стили для 360px) */
+    .header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 24px;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: column; /* На 360px элементы стоят друг под другом */
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #111827;
+      text-decoration: none;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column; /* Вертикальное меню, чтобы ссылки не обрезались */
+      gap: 8px;
+    }
+
+    .nav a {
+      display: block;
+      padding: 8px 12px;
+      background-color: #f9fafb;
+      border-radius: 6px;
+      text-decoration: none;
+      color: #374151;
+      font-weight: 500;
+    }
+
+    /* 3. Мобильный каталог: 1 колонка для 360px */
+    .catalog {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      overflow: hidden;
+      min-width: 0; /* Защита от растягивания Grid-колонки длинным текстом */
+    }
+
+    .card-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background-color: #e5e7eb;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 1.125rem;
+      line-height: 1.3;
+      overflow-wrap: break-word; /* Перенос сверхдлинных слов без скролла */
+    }
+
+    .card-desc {
+      font-size: 0.95rem;
+      color: #4b5563;
+      flex-grow: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap; /* Если кнопки не влезают в ряд, они переносятся */
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      flex: 1 1 auto;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: center;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: #005fcc;
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: #1f2937;
+      border-color: #9ca3af;
+    }
+
+    /* =========================================================
+       4. ПЛАНШЕТЫ (от 768px и выше)
+       ========================================================= */
+    @media (min-width: 768px) {
+      .container {
+        padding: 24px;
+      }
+
+      /* Перестраиваем навигацию в горизонтальную строку */
+      .header-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .nav a {
+        background-color: transparent;
+        padding: 6px 10px;
+      }
+
+      /* Переключаем каталог на 2 колонки */
+      .catalog {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+    }
+
+    /* =========================================================
+       5. ДЕСКТОПЫ (от 1280px и выше)
+       ========================================================= */
+    @media (min-width: 1280px) {
+      .nav {
+        gap: 24px;
+      }
+
+      /* Переключаем каталог на 4 колонки */
+      .catalog {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">ТехноКаталог</a>
+      <nav class="nav" aria-label="Разделы каталога">
+        <a href="#">Ноутбуки и ПК</a>
+        <a href="#">Мониторы</a>
+        <a href="#">Периферия</a>
+        <a href="#">Сетевое оборудование</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="catalog" aria-label="Список товаров">
+      
+      <article class="card">
+        <img class="card-img" src="https://placehold.co" alt="Ультрабук Pro 14">
+        <div class="card-body">
+          <h2 class="card-title">Ультрабук Pro 14 с матовым IPS-экраном и длительной автономностью</h2>
+          <p class="card-desc">Лёгкий алюминиевый корпус весом 1.3 кг, 16 ГБ оперативной памяти и быстрый SSD-накопитель на 512 ГБ для работы в дороге.</p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary">В корзину</button>
+            <button type="button" class="btn btn-secondary">Сравнить</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="card-img" src="https://placehold.co" alt="Монитор 27 дюймов 4K">
+        <div class="card-body">
+          <h2 class="card-title">Монитор 27" 4K UHD для дизайна и программирования</h2>
+          <p class="card-desc">Точная цветопередача 99% sRGB, регулировка по высоте и встроенный концентратор USB-C с зарядкой ноутбука.</p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary">В корзину</button>
+            <button type="button" class="btn btn-secondary">Сравнить</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="card-img" src="https://placehold.co" alt="Механическая клавиатура">
+        <div class="card-body">
+          <h2 class="card-title">Беспроводная механическая клавиатура без цифрового блока</h2>
+          <p class="card-desc">Тихие линейные переключатели, подсветка символов и подключение к трём устройствам одновременно.</p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary">В корзину</button>
+            <button type="button" class="btn btn-secondary">Сравнить</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="card-img" src="https://placehold.co" alt="Маршрутизатор Wi-Fi 6">
+        <div class="card-body">
+          <h2 class="card-title">Двухдиапазонный маршрутизатор стандарта Wi-Fi 6</h2>
+          <p class="card-desc">Стабильное покрытие для квартиры или небольшого офиса, четыре гигабитных порта и поддержка Mesh-сетей.</p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary">В корзину</button>
+            <button type="button" class="btn btn-secondary">Сравнить</button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+</body>
+</html>

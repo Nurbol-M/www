@@ -1,0 +1,7 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem; /* 16px при стандартном размере шрифта 16px */
+  align-items: center;
+  padding: 1rem; /* 16px */
+}

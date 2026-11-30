@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Двумерная раскладка на CSS Grid</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: sans-serif;
+      line-height: 1.5;
+      color: #222;
+      background-color: #f9fafb;
+      padding: 32px 20px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    /* Двумерная сетка для карточек */
+    .resources-grid {
+      display: grid;
+      /* Автоматически размещает колонки шириной от 280px до равных долей 1fr */
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; /* Единый интервал по горизонтали и вертикали */
+    }
+
+    /* Карточка ресурса */
+    .card {
+      position: relative; /* Контекст позиционирования для бейджа */
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 24px 20px 20px;
+      background-color: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+    }
+
+    /* Бейдж внутри карточки */
+    .badge {
+      position: absolute; /* Позиционируется относительно .card */
+      top: -10px;
+      right: 16px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #fff;
+      background-color: #005fcc;
+      border-radius: 12px;
+    }
+
+    .badge--free {
+      background-color: #1b7a3d;
+    }
+
+    .category {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #555;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      color: #111;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <section class="resources-grid" aria-label="Полезные ресурсы">
+      
+      <article class="card">
+        <span class="badge">Топ</span>
+        <span class="category">Документация</span>
+        <h2>MDN Web Docs</h2>
+        <p>Полный справочник по HTML, CSS и JavaScript с примерами кода и таблицами поддержки браузерами.</p>
+      </article>
+
+      <article class="card">
+        <span class="badge badge--free">Бесплатно</span>
+        <span class="category">Интерактив</span>
+        <h2>Grid Garden</h2>
+        <p>Браузерная игра для отработки свойств CSS Grid на практике через полив моркови на грядках.</p>
+      </article>
+
+      <article class="card">
+        <span class="badge">Гайд</span>
+        <span class="category">Статьи</span>
+        <h2>CSS-Tricks</h2>
+        <p>Наглядные шпаргалки по Flexbox и Grid, а также разборы сложных приёмов современной вёрстки.</p>
+      </article>
+
+      <article class="card">
+        <span class="badge badge--free">Инструмент</span>
+        <span class="category">Доступность</span>
+        <h2>WebAIM Contrast Checker</h2>
+        <p>Онлайн-проверка контрастности текста и фона на соответствие стандартам доступности WCAG.</p>
+      </article>
+
+      <article class="card">
+        <span class="badge">Стандарт</span>
+        <span class="category">Спецификация</span>
+        <h2>W3C Validator</h2>
+        <p>Официальный валидатор для проверки HTML-разметки на синтаксические и семантические ошибки.</p>
+      </article>
+
+      <article class="card">
+        <span class="badge">Аналитика</span>
+        <span class="category">Совместимость</span>
+        <h2>Can I Use</h2>
+        <p>Актуальная статистика поддержки новых возможностей CSS и HTML в различных версиях браузеров.</p>
+      </article>
+
+    </section>
+  </main>
+
+</body>
+</html>

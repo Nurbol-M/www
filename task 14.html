@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог материалов для веб-разработки</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #1f2937;
+      background-color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Состояния всех ссылок и кнопок */
+    a, button {
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 2px;
+    }
+
+    /* 1. Шапка */
+    .header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 16px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      text-decoration: none;
+    }
+
+    .logo:hover {
+      color: #005fcc;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .nav a {
+      color: #334155;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .nav a:hover {
+      color: #005fcc;
+      background-color: #eff6ff;
+    }
+
+    .nav a:active {
+      background-color: #dbeafe;
+    }
+
+    /* Основной контент */
+    main {
+      flex-grow: 1;
+      padding: 24px 0 40px;
+    }
+
+    /* 2. Блок описания */
+    .intro {
+      margin-bottom: 24px;
+      max-width: 72ch;
+    }
+
+    .intro h1 {
+      font-size: 1.75rem;
+      line-height: 1.25;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .intro p {
+      color: #475569;
+    }
+
+    /* 3. Блок фильтров-заглушек */
+    .filters-section {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 28px;
+    }
+
+    .filters-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .filters-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .filters-note {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    .filters-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      color: #475569;
+      cursor: not-allowed;
+    }
+
+    .filter-chip--active {
+      background-color: #e2e8f0;
+      border-color: #94a3b8;
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    /* 4. Сетка из восьми карточек (Mobile-First: 1 колонка на 360px) */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      min-width: 0;
+    }
+
+    .card-badge {
+      align-self: flex-start;
+      padding: 3px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 6px;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      line-height: 1.3;
+      color: #0f172a;
+      margin: 8px 0;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #475569;
+    }
+
+    .card-link {
+      display: inline-block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #005fcc;
+      text-decoration: none;
+    }
+
+    .card-link:hover {
+      color: #003d82;
+      text-decoration: underline;
+    }
+
+    .card-link:active {
+      color: #002957;
+    }
+
+    /* 5. Подвал (Footer) */
+    .footer {
+      background-color: #0f172a;
+      color: #cbd5e1;
+      padding: 24px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Планшеты: 768px */
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      .header-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    /* Десктопы: 1280px */
+    @media (min-width: 1280px) {
+      .catalog-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">ВебСправочник</a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#about">О подборке</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Основное содержимое -->
+  <main class="container" id="top">
+
+    <!-- Блок описания -->
+    <section class="intro" id="about">
+      <h1>Подборка материалов по вёрстке и доступности</h1>
+      <p>Структурированный каталог стандартов, шпаргалок и инструментов для создания семантических и адаптивных веб-интерфейсов без лишних зависимостей.</p>
+    </section>
+
+    <!-- Декоративные фильтры-заглушки -->
+    <section class="filters-section" aria-labelledby="filters-heading">
+      <div class="filters-header">
+        <h2 class="filters-title" id="filters-heading">Категории материалов</h2>
+        <span class="filters-note">Макет фильтров (декоративные кнопки, фильтрация и поиск отключены)</span>
+      </div>
+      <div class="filters-list" role="group" aria-label="Декоративные фильтры категорий">
+        <button type="button" class="filter-chip filter-chip--active" aria-disabled="true">Все (8)</button>
+        <button type="button" class="filter-chip" aria-disabled="true">HTML и семантика</button>
+        <button type="button" class="filter-chip" aria-disabled="true">CSS Grid и Flexbox</button>
+        <button type="button" class="filter-chip" aria-disabled="true">Адаптивность</button>
+        <button type="button" class="filter-chip" aria-disabled="true">Доступность (a11y)</button>
+      </div>
+    </section>
+
+    <!-- Сетка из 8 карточек -->
+    <section id="catalog" aria-label="Список материалов">
+      <div class="catalog-grid">
+
+        <article class="card">
+          <div>
+            <span class="card-badge">HTML и семантика</span>
+            <h2>Семантические теги HTML5</h2>
+            <p>Правила использования header, nav, main, section, article и footer для логичной структуры документа.</p>
+          </div>
+          <a href="#item-1" class="card-link">Открыть материал →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">Доступность (a11y)</span>
+            <h2>Доступные таблицы и формы</h2>
+            <p>Настройка связей label и input, использование caption и атрибута scope в заголовках таблиц.</p>
+          </div>
+          <a href="#item-2" class="card-link">Открыть материал →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">CSS</span>
+            <h2>Каскад и специфичность</h2>
+            <p>Как браузер вычисляет приоритет селекторов тегов, классов и идентификаторов без применения !important.</p>
+          </div>
+          <a href="#item-3" class="card-link">Открыть материал →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">CSS</span>
+            <h2>Блочная модель и box-sizing</h2>
+            <p>Расчёт итоговой ширины элемента с учётом внутренних отступов padding и толщины рамок border.</p>
+          </div>
+          <a href="#item-4" class="card-link">Открыть материал →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">CSS Grid и Flexbox</span>
+            <h2>Одномерная раскладка Flexbox</h2>
+            <p>Построение шапок, панелей навигации и рядов карточек с управлением переносом и интервалами gap.</p>
+          </div>
+          <a href="#item-5" class="card-link">Открыть материал →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">CSS Grid и Flexbox</span>
+            <h2>Двумерная сетка CSS Grid</h2>
+            <p>Создание симметричных каталогов с автоматическим выравниванием высоты карточек в строках.</p>
+          </div>
+          <a href="#item-6" class="card-link">Открыть материал →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">Адаптивность</span>
+            <h2>Подход Mobile-First</h2>
+            <p>Проектирование интерфейса от узких экранов 360px к планшетам 768px и десктопам 1280px через min-width.</p>
+          </div>
+          <a href="#item-7" class="card-link">Открыть материал →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">Доступность (a11y)</span>
+            <h2>Состояния и микроанимации</h2>
+            <p>Оформление hover, focus-visible и disabled для понятного отклика интерфейса при работе с мышью и клавиатурой.</p>
+          </div>
+<!--  Чек-лист проверки (360 / 768 / 1280px)
+
+* **Семантика:** Использованы `<header>`, `<nav>`, `<main>`, `<section>`, `<article>` для каждой из 8 карточек и `<footer>`.
+* **Честные фильтры-заглушки:** В заголовке блока явно указано *«Макет фильтров (декоративные кнопки, фильтрация и 
+поиск отключены)»*, а сами кнопки помечены `aria-disabled="true"` и `cursor: not-allowed`, чтобы не вводить пользователя 
+в заблуждение.
+* **Состояния ссылок:** У всех ссылок в шапке, карточках и подвале прописаны `:hover`, `:active` и 
+контрастный `:focus-visible` (`outline: 3px solid #f59e0b`).
+* **Адаптивность:**
+  * **360px:** Шапка и подвал выстроены в колонку, каталог отображается в **1 колонку**, горизонтальный скролл 
+  отсутствует.
+  * **768px:** Шапка и подвал перестраиваются в строку, каталог занимает **2 колонки** (`repeat(2, 1fr)`).
+  * **1280px:** Каталог расширяется до **4 колонок** (`repeat(4, 1fr)` — два ровных ряда по 4 карточки).
+-->

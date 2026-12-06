@@ -219,8 +219,60 @@
     .card-link:active {
       color: #002957;
     }
+      /* 5. Секция конспектов (реальные цели для ссылок карточек) */
+    .notes-section {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 32px;
+    }
 
-    /* 5. Подвал (Footer) */
+    .notes-section > h2 {
+      font-size: 1.4rem;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .note-item {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px 20px;
+      scroll-margin-top: 20px;
+    }
+
+    .note-item:target {
+      border-color: #005fcc;
+      background-color: #eff6ff;
+    }
+
+    .note-item h3 {
+      font-size: 1.05rem;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .note-item p {
+      font-size: 0.95rem;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+
+    .back-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #005fcc;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+    /* 6. Подвал (Footer) */
     .footer {
       background-color: #0f172a;
       color: #cbd5e1;

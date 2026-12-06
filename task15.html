@@ -55,6 +55,9 @@
       margin: 0 auto;
       padding: 0 16px;
     }
+    a, button, input, select {
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
 
     /* Единый заметный фокус для клавиатуры */
     a:focus-visible,
@@ -103,6 +106,9 @@
       font-weight: 700;
       color: #0f172a;
       text-decoration: none;
+    }
+    .logo:hover {
+      color: var(--primary);
     }
 
     .nav {
@@ -157,6 +163,13 @@
       grid-template-columns: 1fr;
       gap: 24px;
       align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 1.8rem;
+      line-height: 1.25;
+      color: #0f172a;
+      margin-bottom: 12px;
     }
 
     .hero p {
@@ -358,7 +371,7 @@
       text-decoration: underline;
     }
 
-    /* Адаптив: планшеты (768px) */
+        /* Адаптив: планшеты (768px) */
     @media (min-width: 768px) {
       .container {
         padding: 0 24px;
@@ -402,13 +415,12 @@
 
   <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
 
-  <!-- Шапка -->
-  <header class="header">
+  <header class="header" id="top">
     <div class="container header-inner">
-      <a href="#" class="logo" aria-label="КодПрактика — на главную">
+      <a href="#top" class="logo">
         <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
           <rect width="32" height="32" rx="8" fill="#005fcc"/>
-          <path d="M12 10L6 16L12 22M20 10L26 16L20 22" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M12 10L6 16L12 22M20 10L26 16L20 22" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
         </svg>
         <span>КодПрактика</span>
       </a>
@@ -422,7 +434,6 @@
 
   <main id="main-content">
 
-    <!-- Блок описания сервиса -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
@@ -430,8 +441,146 @@
           <p>Учебный сервис «КодПрактика» помогает освоить семантический HTML, современные раскладки Flexbox и Grid, а также научиться проверять интерфейсы через DevTools без лишних фреймворков.</p>
           <a href="#signup" class="btn">Оставить заявку на обучение</a>
         </div>
-        <!-- Локальная встроенная SVG-иллюстрация -->
         <svg class="hero-illustration" viewBox="0 0 480 280" role="img" aria-label="Схема адаптивной сетки интерфейса">
+          <rect width="480" height="280" fill="#eff6ff"/>
+          <rect x="24" y="24" width="432" height="36" rx="6" fill="#bfdbfe"/>
+          <circle cx="44" cy="42" r="8" fill="#2563eb"/>
+          <rect x="64" y="36" width="90" height="12" rx="4" fill="#1d4ed8"/>
+          <rect x="24" y="76" width="208" height="180" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+          <rect x="40" y="96" width="120" height="14" rx="4" fill="#1e293b"/>
+          <rect x="40" y="122" width="176" height="10" rx="4" fill="#94a3b8"/>
+          <rect x="40" y="140" width="150" height="10" rx="4" fill="#94a3b8"/>
+          <rect x="40" y="196" width="110" height="32" rx="6" fill="#005fcc"/>
+          <rect x="248" y="76" width="208" height="84" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+          <rect x="248" y="172" width="208" height="84" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+        </svg>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2>Почему учатся в «КодПрактике»</h2>
+        <div class="features-grid">
+          <article class="feature-item">
+            <h3>Короткие практические модули</h3>
+            <p>Каждая тема закрепляется небольшой задачей с понятными критериями приёмки и проверкой в браузере.</p>
+          </article>
+          <article class="feature-item">
+            <h3>Доступность с первого дня</h3>
+            <p>С первого урока тренируем работу с клавиатуры, контрастность, семантику таблиц и корректные подписи форм.</p>
+          </article>
+          <article class="feature-item">
+            <h3>Чистый стандартный стек</h3>
+            <p>Изучаем возможности нативного HTML5 и CSS3 до подключения библиотек, чтобы понимать работу браузера.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses">
+      <div class="container">
+        <h2>Учебные модули</h2>
+        <div class="courses-grid">
+          <article class="card course-card">
+            <div>
+              <span class="course-tag">Базовый уровень</span>
+              <h3>Семантика и доступные формы</h3>
+              <p>Структура документа, таблицы с атрибутом scope и настройка встроенной валидации полей.</p>
+            </div>
+            <div class="course-meta">
+              <span>2 недели</span>
+              <a href="#signup">Выбрать →</a>
+            </div>
+          </article>
+
+          <article class="card course-card">
+            <div>
+              <span class="course-tag">Раскладки</span>
+              <h3>Flexbox и CSS Grid</h3>
+              <p>Построение одномерных и двумерных сеток, управление переносами и отступами через gap.</p>
+            </div>
+            <div class="course-meta">
+              <span>3 недели</span>
+              <a href="#signup">Выбрать →</a>
+            </div>
+          </article>
+
+          <article class="card course-card">
+            <div>
+              <span class="course-tag">Адаптивность</span>
+              <h3>Mobile-First интерфейсы</h3>
+              <p>Проектирование страниц под экраны от 360px до 1280px без горизонтального переполнения.</p>
+            </div>
+            <div class="course-meta">
+              <span>2 недели</span>
+              <a href="#signup">Выбрать →</a>
+            </div>
+          </article>
+
+          <article class="card course-card">
+            <div>
+              <span class="course-tag">Практикум</span>
+              <h3>Интерактивность и аудит CSS</h3>
+              <p>Состояния focus-visible, плавные переходы и рефакторинг стилей по результатам проверки.</p>
+            </div>
+            <div class="course-meta">
+              <span>2 недели</span>
+              <a href="#signup">Выбрать →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="signup-section" id="signup">
+      <div class="container">
+        <h2>Записаться на поток</h2>
+        <form class="signup-form" action="#signup" method="get">
+          <div class="form-group">
+            <label for="student-name">Имя и фамилия *</label>
+            <input type="text" id="student-name" name="name" required minlength="2" placeholder="Например, Нурбол Ахметов" autocomplete="name">
+          </div>
+
+          <div class="form-group">
+            <label for="student-email">Электронная почта *</label>
+            <input type="email" id="student-email" name="email" required placeholder="name@example.com" autocomplete="email" aria-describedby="email-hint">
+            <span class="field-hint" id="email-hint">Отправим программу курса и доступ к вводному уроку.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="course-select">Направление обучения *</label>
+            <select id="course-select" name="module" required>
+              <option value="">Выберите модуль из списка</option>
+              <option value="m1">Семантика и доступные формы</option>
+              <option value="m2">Flexbox и CSS Grid</option>
+              <option value="m3">Mobile-First интерфейсы</option>
+              <option value="m4">Интерактивность и аудит CSS</option>
+            </select>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="agree" name="agree" required>
+            <label for="agree">Согласен на обработку данных для отправки учебных материалов *</label>
+          </div>
+
+          <div>
+            <button type="submit" class="btn">Отправить заявку</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Учебный сервис «КодПрактика». Локальный макет без внешних зависимостей.</p>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+</body>
+</html>
 
             <!-- Краткое сравнение «До и После» (3 исправления)
 

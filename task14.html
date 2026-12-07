@@ -11,6 +11,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: sans-serif;
       font-size: 16px;
@@ -29,7 +33,6 @@
       padding: 0 16px;
     }
 
-    /* Состояния всех ссылок и кнопок */
     a, button {
       transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
@@ -161,7 +164,11 @@
       font-weight: 600;
     }
 
-    /* 4. Сетка из восьми карточек (Mobile-First: 1 колонка на 360px) */
+    /* 4. Сетка из восьми карточек */
+    .catalog-section {
+      margin-bottom: 40px;
+    }
+
     .catalog-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -182,7 +189,7 @@
     }
 
     .card-badge {
-      align-self: flex-start;
+      display: inline-block;
       padding: 3px 10px;
       font-size: 0.75rem;
       font-weight: 600;
@@ -204,6 +211,7 @@
     }
 
     .card-link {
+      align-self: flex-start;
       display: inline-block;
       font-size: 0.95rem;
       font-weight: 600;
@@ -219,7 +227,8 @@
     .card-link:active {
       color: #002957;
     }
-      /* 5. Секция конспектов (реальные цели для ссылок карточек) */
+
+    /* 5. Секция конспектов */
     .notes-section {
       border-top: 1px solid #cbd5e1;
       padding-top: 32px;
@@ -262,6 +271,14 @@
       margin-bottom: 8px;
     }
 
+    .note-item code {
+      font-family: monospace;
+      background-color: #f1f5f9;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
     .back-link {
       font-size: 0.85rem;
       font-weight: 600;
@@ -272,6 +289,7 @@
     .back-link:hover {
       text-decoration: underline;
     }
+
     /* 6. Подвал (Footer) */
     .footer {
       background-color: #0f172a;
@@ -286,6 +304,13 @@
       gap: 12px;
     }
 
+    .footer-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
     .footer a {
       color: #93c5fd;
       text-decoration: none;
@@ -296,7 +321,6 @@
       text-decoration: underline;
     }
 
-    /* Планшеты: 768px */
     @media (min-width: 768px) {
       .container {
         padding: 0 24px;
@@ -320,7 +344,6 @@
       }
     }
 
-    /* Десктопы: 1280px */
     @media (min-width: 1280px) {
       .catalog-grid {
         grid-template-columns: repeat(4, 1fr);
@@ -328,30 +351,26 @@
     }
   </style>
 </head>
-<body>
+<body id="top">
 
-  <!-- Шапка -->
   <header class="header">
     <div class="container header-inner">
       <a href="#top" class="logo">ВебСправочник</a>
       <nav class="nav" aria-label="Основная навигация">
         <a href="#catalog">Каталог</a>
-        <a href="#about">О подборке</a>
+        <a href="#notes">Конспекты</a>
         <a href="#contacts">Контакты</a>
       </nav>
     </div>
   </header>
 
-  <!-- Основное содержимое -->
-  <main class="container" id="top">
+  <main class="container">
 
-    <!-- Блок описания -->
     <section class="intro" id="about">
       <h1>Подборка материалов по вёрстке и доступности</h1>
       <p>Структурированный каталог стандартов, шпаргалок и инструментов для создания семантических и адаптивных веб-интерфейсов без лишних зависимостей.</p>
     </section>
 
-    <!-- Декоративные фильтры-заглушки -->
     <section class="filters-section" aria-labelledby="filters-heading">
       <div class="filters-header">
         <h2 class="filters-title" id="filters-heading">Категории материалов</h2>
@@ -365,91 +384,150 @@
         <button type="button" class="filter-chip" aria-disabled="true">Доступность (a11y)</button>
       </div>
     </section>
-
-    <!-- Сетка из 8 карточек -->
-    <section id="catalog" aria-label="Список материалов">
+    <section class="catalog-section" id="catalog" aria-label="Список материалов">
       <div class="catalog-grid">
 
         <article class="card">
           <div>
             <span class="card-badge">HTML и семантика</span>
             <h2>Семантические теги HTML5</h2>
-            <p>Правила использования header, nav, main, section, article и footer для логичной структуры документа.</p>
+            <p>Когда использовать article, section, aside и nav вместо обычных div для правильной структуры документа.</p>
           </div>
-          <a href="#item-1" class="card-link">Открыть материал →</a>
+          <a href="#note-1" class="card-link">Читать конспект →</a>
         </article>
 
         <article class="card">
           <div>
-            <span class="card-badge">Доступность (a11y)</span>
-            <h2>Доступные таблицы и формы</h2>
-            <p>Настройка связей label и input, использование caption и атрибута scope в заголовках таблиц.</p>
+            <span class="card-badge">HTML и семантика</span>
+            <h2>Доступные формы и подписи</h2>
+            <p>Правильная связка label и input, группировка полей через fieldset и подсказки об ошибках.</p>
           </div>
-          <a href="#item-2" class="card-link">Открыть материал →</a>
-        </article>
-
-        <article class="card">
-          <div>
-            <span class="card-badge">CSS</span>
-            <h2>Каскад и специфичность</h2>
-            <p>Как браузер вычисляет приоритет селекторов тегов, классов и идентификаторов без применения !important.</p>
-          </div>
-          <a href="#item-3" class="card-link">Открыть материал →</a>
-        </article>
-
-        <article class="card">
-          <div>
-            <span class="card-badge">CSS</span>
-            <h2>Блочная модель и box-sizing</h2>
-            <p>Расчёт итоговой ширины элемента с учётом внутренних отступов padding и толщины рамок border.</p>
-          </div>
-          <a href="#item-4" class="card-link">Открыть материал →</a>
+          <a href="#note-2" class="card-link">Читать конспект →</a>
         </article>
 
         <article class="card">
           <div>
             <span class="card-badge">CSS Grid и Flexbox</span>
-            <h2>Одномерная раскладка Flexbox</h2>
-            <p>Построение шапок, панелей навигации и рядов карточек с управлением переносом и интервалами gap.</p>
+            <h2>Шпаргалка по CSS Grid</h2>
+            <p>Построение двумерных сеток с помощью repeat, minmax и автоматического заполнения колонок.</p>
           </div>
-          <a href="#item-5" class="card-link">Открыть материал →</a>
+          <a href="#note-3" class="card-link">Читать конспект →</a>
         </article>
 
         <article class="card">
           <div>
             <span class="card-badge">CSS Grid и Flexbox</span>
-            <h2>Двумерная сетка CSS Grid</h2>
-            <p>Создание симметричных каталогов с автоматическим выравниванием высоты карточек в строках.</p>
+            <h2>Выравнивание во Flexbox</h2>
+            <p>Разница между главной и поперечной осями, управление переносами и отступами через gap.</p>
           </div>
-          <a href="#item-6" class="card-link">Открыть материал →</a>
+          <a href="#note-4" class="card-link">Читать конспект →</a>
         </article>
 
         <article class="card">
           <div>
             <span class="card-badge">Адаптивность</span>
             <h2>Подход Mobile-First</h2>
-            <p>Проектирование интерфейса от узких экранов 360px к планшетам 768px и десктопам 1280px через min-width.</p>
+            <p>Проектирование стилей от узких экранов к широким с использованием медиавыражений min-width.</p>
           </div>
-          <a href="#item-7" class="card-link">Открыть материал →</a>
+          <a href="#note-5" class="card-link">Читать конспект →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">Адаптивность</span>
+            <h2>Относительные единицы в CSS</h2>
+            <p>Использование rem, em, vw и функции clamp() для резиновой типографики и предсказуемых отступов.</p>
+          </div>
+          <a href="#note-6" class="card-link">Читать конспект →</a>
         </article>
 
         <article class="card">
           <div>
             <span class="card-badge">Доступность (a11y)</span>
-            <h2>Состояния и микроанимации</h2>
-            <p>Оформление hover, focus-visible и disabled для понятного отклика интерфейса при работе с мышью и клавиатурой.</p>
+            <h2>Навигация с клавиатуры</h2>
+            <p>Видимый индикатор фокуса :focus-visible, логический порядок табуляции и интерактивные элементы.</p>
           </div>
-<!--  Чек-лист проверки (360 / 768 / 1280px)
+          <a href="#note-7" class="card-link">Читать конспект →</a>
+        </article>
 
-* **Семантика:** Использованы `<header>`, `<nav>`, `<main>`, `<section>`, `<article>` для каждой из 8 карточек и `<footer>`.
-* **Честные фильтры-заглушки:** В заголовке блока явно указано *«Макет фильтров (декоративные кнопки, фильтрация и 
-поиск отключены)»*, а сами кнопки помечены `aria-disabled="true"` и `cursor: not-allowed`, чтобы не вводить пользователя 
-в заблуждение.
-* **Состояния ссылок:** У всех ссылок в шапке, карточках и подвале прописаны `:hover`, `:active` и 
-контрастный `:focus-visible` (`outline: 3px solid #f59e0b`).
-* **Адаптивность:**
-  * **360px:** Шапка и подвал выстроены в колонку, каталог отображается в **1 колонку**, горизонтальный скролл 
-  отсутствует.
-  * **768px:** Шапка и подвал перестраиваются в строку, каталог занимает **2 колонки** (`repeat(2, 1fr)`).
-  * **1280px:** Каталог расширяется до **4 колонок** (`repeat(4, 1fr)` — два ровных ряда по 4 карточки).
--->
+        <article class="card">
+          <div>
+            <span class="card-badge">Доступность (a11y)</span>
+            <h2>Основы WAI-ARIA</h2>
+            <p>Первое правило ARIA: не используйте атрибуты там, где справляется нативный семантический HTML.</p>
+          </div>
+          <a href="#note-8" class="card-link">Читать конспект →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="notes-section" id="notes" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Краткие конспекты материалов</h2>
+      <div class="notes-list">
+
+        <article class="note-item" id="note-1">
+          <h3>1. Семантические теги HTML5</h3>
+          <p>Семантическая вёрстка помогает скринридерам и поисковым системам понимать роль каждого блока. Используйте <code>&lt;main&gt;</code> для основного контента, <code>&lt;article&gt;</code> для самостоятельных карточек и <code>&lt;section&gt;</code> для тематических разделов с заголовком.</p>
+          <a href="#catalog" class="back-link">↑ Вернуться к каталогу</a>
+        </article>
+
+        <article class="note-item" id="note-2">
+          <h3>2. Доступные формы и подписи</h3>
+          <p>Каждое поле ввода должно иметь связанный элемент <code>&lt;label for="id"&gt;</code>. Не заменяйте подписи атрибутом placeholder — он исчезает при вводе текста и плохо считывается вспомогательными технологиями.</p>
+          <a href="#catalog" class="back-link">↑ Вернуться к каталогу</a>
+        </article>
+
+        <article class="note-item" id="note-3">
+          <h3>3. Шпаргалка по CSS Grid</h3>
+          <p>Для адаптивных карточек удобно использовать конструкцию <code>grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))</code>. Не забывайте задавать <code>min-width: 0</code> элементам сетки, чтобы длинный текст не ломал раскладку.</p>
+          <a href="#catalog" class="back-link">↑ Вернуться к каталогу</a>
+        </article>
+
+        <article class="note-item" id="note-4">
+          <h3>4. Выравнивание во Flexbox</h3>
+          <p>Flexbox лучше всего подходит для одномерных раскладок: меню, шапок, групп кнопок и выравнивания элементов внутри карточки. Свойство <code>gap</code> избавляет от необходимости обнулять крайние отступы.</p>
+          <a href="#catalog" class="back-link">↑ Вернуться к каталогу</a>
+        </article>
+
+        <article class="note-item" id="note-5">
+          <h3>5. Подход Mobile-First</h3>
+          <p>Базовые стили пишутся для мобильных устройств без медиазапросов, а усложнение сетки добавляется через <code>@media (min-width: ...)</code>. Это уменьшает объём переопределений и упрощает поддержку кода.</p>
+          <a href="#catalog" class="back-link">↑ Вернуться к каталогу</a>
+        </article>
+
+        <article class="note-item" id="note-6">
+          <h3>6. Относительные единицы в CSS</h3>
+          <p>Размеры шрифтов и отступы лучше задавать в <code>rem</code>, чтобы уважать настройки масштабирования браузера пользователя. Фиксированные пиксели допустимы для тонких рамок (<code>1px</code>) и мелких декоративных деталей.</p>
+          <a href="#catalog" class="back-link">↑ Вернуться к каталогу</a>
+        </article>
+
+        <article class="note-item" id="note-7">
+          <h3>7. Навигация с клавиатуры</h3>
+          <p>Никогда не отключайте <code>outline</code> без замены на заметный стиль фокуса. Псевдокласс <code>:focus-visible</code> позволяет показывать рамку только при навигации с клавиатуры, не раздражая пользователей мыши.</p>
+          <a href="#catalog" class="back-link">↑ Вернуться к каталогу</a>
+        </article>
+
+        <article class="note-item" id="note-8">
+          <h3>8. Основы WAI-ARIA</h3>
+          <p>Используйте <code>aria-label</code> или <code>aria-labelledby</code> для описания областей навигации и групп элементов, если видимого текстового заголовка недостаточно для понимания контекста.</p>
+          <a href="#catalog" class="back-link">↑ Вернуться к каталогу</a>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container footer-inner">
+      <p>© 2026 ВебСправочник. Учебный каталог по семантической вёрстке.</p>
+      <div class="footer-contacts">
+        <a href="mailto:hello@webspravochnik.example">hello@webspravochnik.example</a>
+        <a href="#top">Наверх ↑</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

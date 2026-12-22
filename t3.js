@@ -15,12 +15,11 @@ function calculateTotal(prices) {
   return Number(total.toFixed(2));
 }
 
-// Тестирование функции
-const cart = new Array(100, 250.5, 49.5);
-const emptyCart = new Array();
-const singleItemCart = new Array(500);
+const cart = Array.of(100, 250.5, 49.5);
+const emptyCart = Array.of();
+const singleItemCart = Array.of(500);
 
-console.log('Обычный массив:', calculateTotal(cart));           // 400
-console.log('Пустой массив:', calculateTotal(emptyCart));       // 0
-console.log('Один элемент:', calculateTotal(singleItemCart));   // 500
-console.log('Исходный массив не изменён:', cart);              // [ 100, 250.5, 49.5 ]
+console.log('Обычный массив:', calculateTotal(cart));
+console.log('Пустой массив:', calculateTotal(emptyCart));
+console.log('Один элемент:', calculateTotal(singleItemCart));
+console.log('Исходный массив не изменён:', cart);

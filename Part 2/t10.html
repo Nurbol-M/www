@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог ресурсов — добавление карточки</title>
+</head>
+<body>
+  <main>
+    <h1>Учебные ресурсы</h1>
+
+    <form id="resource-form" novalidate>
+      <div>
+        <label for="input-title">Название</label>
+        <input id="input-title" name="title" type="text" placeholder="Например: Основы TypeScript">
+      </div>
+
+      <div>
+        <label for="input-category">Категория</label>
+        <input id="input-category" name="category" type="text" placeholder="Например: TypeScript">
+      </div>
+
+      <div>
+        <label for="input-url">Ссылка (URL)</label>
+        <input id="input-url" name="url" type="url" placeholder="https://example.com">
+      </div>
+
+      <p id="form-error" role="alert"></p>
+      <button type="submit">Добавить ресурс</button>
+    </form>
+
+    <p id="stats" aria-live="polite"></p>
+    <section id="resources-list" aria-live="polite"></section>
+  </main>
+
+  <script src="t10.js"></script>
+</body>
+</html>

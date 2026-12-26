@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Учебные ресурсы — localStorage</title>
+</head>
+<body>
+  <h1>Учебные ресурсы</h1>
+
+  <form id="resource-form">
+    <input id="title-input" type="text" placeholder="Название" required />
+    <input id="category-input" type="text" placeholder="Категория (HTML, CSS, JS)" required />
+    <input id="url-input" type="url" placeholder="https://example.com" required />
+    <button type="submit">Добавить</button>
+    <button id="reset-storage-btn" type="button">Очистить данные приложения</button>
+  </form>
+
+  <p id="form-error" role="alert"></p>
+  <ul id="resource-list"></ul>
+
+  <script src="./t11.js" defer></script>
+</body>
+</html>

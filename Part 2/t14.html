@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог учебных ресурсов</title>
+</head>
+<body>
+  <h1>Каталог учебных ресурсов</h1>
+
+  <form id="resource-form" novalidate>
+    <input id="title-input" type="text" placeholder="Название ресурса" />
+    <input id="category-input" type="text" placeholder="Категория (HTML, CSS, JavaScript, React)" />
+    <input id="url-input" type="url" placeholder="https://example.com" />
+    <input id="duration-input" type="number" min="1" step="1" placeholder="Длительность (мин)" />
+    <label>
+      <input id="free-input" type="checkbox" checked />
+      Бесплатный
+    </label>
+    <button type="submit">Добавить ресурс</button>
+    <button id="reset-app-btn" type="button">Очистить данные приложения</button>
+  </form>
+
+  <p id="form-error" role="alert"></p>
+
+  <section aria-label="Поиск и фильтры">
+    <input id="search-input" type="search" placeholder="Поиск по названию" />
+
+    <label for="category-filter">Категория:</label>
+    <select id="category-filter">
+      <option value="ALL">Все категории</option>
+    </select>
+
+    <label for="sort-select">Сортировка:</label>
+    <select id="sort-select">
+      <option value="title-asc">По названию (А–Я)</option>
+      <option value="title-desc">По названию (Я–А)</option>
+      <option value="duration-asc">По длительности (сначала короткие)</option>
+    </select>
+
+    <button id="reset-filters-btn" type="button">Сбросить фильтры</button>
+  </section>
+
+  <p id="visible-counter" aria-live="polite"></p>
+  <ul id="resource-list"></ul>
+
+  <script src="./t14.js" defer></script>
+</body>
+</html>

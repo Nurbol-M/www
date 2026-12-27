@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Заметки — CRUD в localStorage</title>
+</head>
+<body>
+  <h1>Заметки</h1>
+
+  <form id="note-form" novalidate>
+    <input id="note-input" type="text" placeholder="Текст заметки" />
+    <button id="submit-btn" type="submit">Добавить</button>
+    <button id="cancel-edit-btn" type="button" hidden>Отмена</button>
+    <button id="clear-notes-btn" type="button">Очистить данные приложения</button>
+  </form>
+
+  <p id="form-error" role="alert"></p>
+  <ul id="notes-list"></ul>
+
+  <script src="./t13.js" defer></script>
+</body>
+</html>
